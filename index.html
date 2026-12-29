@@ -18,6 +18,8 @@ svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 #stage, #stage canvas{position:absolute;inset:0;width:100%;height:100%}
 #stage{z-index:-1}
 #sky{cursor:pointer;touch-action:manipulation}
+#hear{position:absolute;bottom:6%;translate:-50% 0;color:var(--gold);border-color:#f8d69470;background:#0a1228cc}
+#hear[hidden]{display:none}
 header{position:absolute;z-index:1;left:var(--pad);right:var(--pad);top:max(26px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 header button{pointer-events:auto}
 .brand,nav,.row,.rowmain{display:flex;align-items:center}
@@ -39,6 +41,9 @@ h2{font-size:clamp(28px,2.5vw,37px);letter-spacing:3px;color:#fff3de;line-height
 #like{width:44px;height:44px;color:var(--gold)}
 #like svg{width:23px;height:23px}
 #like[aria-pressed=true] svg{fill:currentColor}
+#share{margin-left:8px;height:36px;padding:0 12px;gap:6px;font-size:13px;color:var(--gold);border-color:#f8d6944a;background:#f8d6940c}
+#share svg{width:16px;height:16px}
+#share:hover{background:#f8d69420}
 #seed{font:12px/24px ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--soft);gap:7px}
 #seed svg{width:14px;height:14px}
 #traits{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:19px 0 16px}
@@ -70,7 +75,8 @@ kbd{font:11px ui-monospace,Menlo,monospace;letter-spacing:1px;border-radius:5px;
 #toast.show{opacity:1;transform:translate(-50%,0)}
 dialog{width:min(650px,92vw);padding:24px 26px;border-radius:24px;color:var(--text);background:#101b32;border:1px solid #e5eef936;box-shadow:0 25px 92px #01071499}
 dialog::backdrop{background:#030816a8;backdrop-filter:blur(9px)}
-#seedBox{width:min(422px,94vw)}
+#seedBox,#shareBox{width:min(422px,94vw)}
+#shareUrl{width:100%;padding:12px;border:1px solid #a9bed060;border-radius:11px;background:#081227;color:var(--gold);font-size:16px}
 h3{font-size:23px;letter-spacing:1.5px;color:#fff1d5}
 dialog .round{width:35px;height:35px}
 dialog p{color:var(--soft);font-size:13px;line-height:1.74;margin:14px 0}
@@ -125,10 +131,17 @@ dialog p{color:var(--soft);font-size:13px;line-height:1.74;margin:14px 0}
     <div class="brand"><svg viewBox="0 0 40 40" id="mark" aria-hidden="true"></svg><h1>烟花实验室</h1></div>
     <nav><button class="round" id="sound"></button><button class="navbtn" id="library"><i data-icon="album"></i>我的花册</button></nav>
   </header>
-  <div id="stage"><canvas id="lake" aria-hidden="true"></canvas><canvas id="sky" aria-label="点击夜空，随机抽取并燃放一朵烟花"></canvas></div>
+  <div id="stage"><canvas id="lake" aria-hidden="true"></canvas><canvas id="sky" aria-label="点击夜空，随机抽取并燃放一朵烟花"></canvas>
+    <button id="hear" class="navbtn" hidden><i data-icon="sound"></i>有声重播</button>
+  </div>
   <section id="board">
     <div class="kicker">本次抽取</div>
-    <div class="row"><h2 id="name" aria-live="polite"></h2><button class="round" id="like" aria-label="收藏烟花"><i data-icon="heart"></i></button></div>
+    <div class="row"><h2 id="name" aria-live="polite"></h2>
+      <div class="rowmain">
+        <button class="round" id="like" aria-label="收藏烟花"><i data-icon="heart"></i></button>
+        <button class="navbtn" id="share" title="复制这朵烟花的分享链接"><i data-icon="share"></i>分享</button>
+      </div>
+    </div>
     <button id="seed" title="复制或输入种子" aria-label="复制或输入种子"><span></span><i data-icon="copy"></i></button>
     <div id="traits"></div>
     <label class="intensity"><span>经典</span><input aria-label="探索程度" id="explore" type="range" min="0" max="100" value="50"><span>奇想</span></label>
@@ -150,6 +163,11 @@ dialog p{color:var(--soft);font-size:13px;line-height:1.74;margin:14px 0}
   <input id="code" spellcheck="false" autocomplete="off" aria-label="12 位种子" maxlength="28">
   <p id="seedStatus" role="status"></p>
   <div class="duo"><button id="copy"><i data-icon="copy"></i>复制种子</button><button id="read" class="primary">载入烟花</button></div>
+</dialog>
+<dialog id="shareBox" aria-labelledby="shareTitle">
+  <div class="row"><h3 id="shareTitle">分享这朵烟花</h3><button class="round" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <p>请复制下方链接发给朋友，打开就能看到这朵烟花。</p>
+  <input id="shareUrl" readonly aria-label="分享链接">
 </dialog>
 <div role="status" id="toast"></div>
 <script>
@@ -738,6 +756,7 @@ function fit(){
   }
   surface=H*.76;
   compact=board.top>=H-.5;edge=compact?W:board.left;
+  $('hear').style.left=edge/2+'px';
   radius=Math.min(edge*.4,H*(compact?.272:.302));
   burst.width=stage.width;burst.height=Math.ceil(surface*dpr);
   bc.setTransform(dpr,0,0,dpr,0,0);
@@ -839,20 +858,27 @@ function frame(ms){
   else sky.clearRect(0,0,W,H);
   raf=shots.length?requestAnimationFrame(frame):0;
 }
-function play(g,opening=false,replay=false){
+function play(g,opening=false,replay=false,sharedPlace){
   if(!opening&&shots.length)shots[0].preview=false;
+  if(!$('hear').hidden){
+    $('hear').hidden=true;
+    if(replay)shots.shift(); // Replace the silent preview with one synced launch.
+  }
   const center=compact?.5:.5+W*.022/edge;
-  const place=opening?{u:center,v:compact?.405:.374,foot:center-.013,scale:1}
-                     :replay&&lastPlace?lastPlace:randomPlace();
+  const place=sharedPlace||(opening?{u:center,v:compact?.405:.374,foot:center-.013,scale:1}
+                     :replay&&lastPlace?lastPlace:randomPlace());
   const show=make(g);
   lastPlace=place;
-  shots.push({...place,show,start:performance.now()-(opening?(FLIGHT+.91)*1000:0),preview:opening});
-  if(!opening)playSound(show);
+  const shot={...place,show,start:performance.now()-(opening?(FLIGHT+.91)*1000:0),preview:opening};
+  shots.push(shot);
+  if(sharedPlace)startShared(shot);
+  else if(!opening)playSound(show);
   if(!raf)raf=requestAnimationFrame(frame);
 }
 
 const $=id=>document.getElementById(id);
 const glyphs={
+ share:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m7.7 10.6 7.6-4.2m-7.6 7.2 7.6 4.2"/>',
  album:'<path d="M4 19.5V5a3 3 0 0 1 3-3h13v16H7a2 2 0 0 0 0 4h13V18M8 2v16M14 6l.9 2.5 2.1.8-2.1.9-.9 2.4-.9-2.4-2.1-.9 2.1-.8Z"/>',
  dice:'<rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(-12 12 12)"/><path stroke-width="2.9" d="M7.2 9h.01M15 7.2h.01M12 12h.01M9 16.8h.01M16.8 15h.01"/>',
  heart:'<path d="M12 21S2.3 15 2.3 8.7C2.3 3.4 8.6 1 12 6c3.4-5 9.7-2.6 9.7 2.7C21.7 15 12 21 12 21Z"/>',
@@ -910,11 +936,11 @@ function update(){
   $('tip').textContent=n===labels.length?'全部特征已锁定，继续抽取可换位置燃放':n?'已锁定 '+n+' 项，抽取和变异时保留':'点按特征锁定，下一次抽取时保留';
   $('mutate').disabled=n===labels.length;
 }
-function select(g,origin){
+function select(g,origin,sharedPlace){
   current=g;
   if(origin==='load')locked.fill(false);
   const s=pack(g);recent=[s,...recent.filter(t=>t!==s)].slice(0,30);
-  keep();update();play(g,origin==='first');
+  keep();update();play(g,origin==='first',false,sharedPlace);
 }
 function spin(change){
   const g=generate(current,locked,change,+$('explore').value/100,recent,favorites);
@@ -927,6 +953,27 @@ $('explore').oninput=()=>$('explore').style.setProperty('--n',$('explore').value
 $('explore').oninput();
 $('again').onclick=()=>play(current,false,true);
 stage.onclick=$('draw').onclick;
+$('share').onclick=async()=>{
+  const {u,v,foot,scale}=lastPlace,name=caption(current);
+  const url='https://chenjiawei0818.github.io/yanhua/?firework='+pack(current)+'&at='+[u,v,foot,scale].join(',');
+  try{
+    await navigator.clipboard.writeText(url);
+    notify('「'+name+'」分享链接已复制');
+  }catch{
+    $('shareUrl').value=url;
+    $('shareBox').showModal();
+    $('shareUrl').select();
+  }
+};
+$('shareUrl').onclick=()=>$('shareUrl').select();
+function readShare(){
+  const params=new URLSearchParams(location.search),seed=params.get('firework');
+  if(!valid(seed))return;
+  const values=(params.get('at')||'').split(',').map(Number);
+  const [u,v,foot,scale]=values;
+  const hasPlace=values.length===4&&u>=.16&&u<=.84&&v>=.254&&v<=.459&&foot>=.075&&foot<=.925&&scale>=.68&&scale<=1;
+  return {g:unpack(seed),place:hasPlace?{u,v,foot,scale}:{u:.5,v:.39,foot:.487,scale:1}};
+}
 $('like').onclick=()=>{
   const s=pack(current),remove=favorites.includes(s);
   favorites=remove?favorites.filter(t=>t!==s):[s,...favorites];
@@ -997,7 +1044,19 @@ function audioOn(){
     const data=noise.getChannelData(0),sample=rng(17321);
     for(let i=0;i<data.length;i++)data[i]=2*sample()-1;
   }
-  if(audio.state==='suspended')audio.resume().catch(()=>{});
+  if(audio.state==='suspended')return audio.resume().catch(()=>{});
+}
+async function startShared(shot){
+  // Some browsers keep resume() pending until the recipient interacts.
+  shot.preview=true;
+  $('hear').hidden=false;
+  try{await audioOn()}catch{}
+  if(!audio){$('hear').hidden=true;return}
+  if(!shot.preview||!playing||audio.state!=='running')return;
+  $('hear').hidden=true;
+  shot.preview=false;
+  shot.start=performance.now();
+  playSound(shot.show);
 }
 function hiss(when,duration,from,to,power,offset,q,attack){
   const src=audio.createBufferSource(),g=audio.createGain(),filter=audio.createBiquadFilter();
@@ -1046,9 +1105,15 @@ function volumeUI(){
   $('sound').setAttribute('aria-label',$('sound').title);$('sound').setAttribute('aria-pressed',playing);
 }
 $('sound').onclick=()=>{playing=!playing;volumeUI();if(!playing)silence();else audioOn()};
+$('hear').onclick=()=>{
+  if(!playing){playing=true;volumeUI()}
+  play(current,false,true);
+};
 volumeUI();
 window.addEventListener('resize',fit);
 fit();
-select(recent.length?unpack(recent[0]):[2136,2064,1120,384],'first');
+const shared=readShare();
+if(shared)select(shared.g,'shared',shared.place);
+else select(recent.length?unpack(recent[0]):[2136,2064,1120,384],'first');
 
 </script></body></html>
