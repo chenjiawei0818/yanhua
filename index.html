@@ -18,8 +18,6 @@ svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 #stage, #stage canvas{position:absolute;inset:0;width:100%;height:100%}
 #stage{z-index:-1}
 #sky{cursor:pointer;touch-action:manipulation}
-#hear{position:absolute;bottom:6%;translate:-50% 0;color:var(--gold);border-color:#f8d69470;background:#0a1228cc}
-#hear[hidden]{display:none}
 header{position:absolute;z-index:1;left:var(--pad);right:var(--pad);top:max(26px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 header button{pointer-events:auto}
 .brand,nav,.row,.rowmain{display:flex;align-items:center}
@@ -41,9 +39,6 @@ h2{font-size:clamp(28px,2.5vw,37px);letter-spacing:3px;color:#fff3de;line-height
 #like{width:44px;height:44px;color:var(--gold)}
 #like svg{width:23px;height:23px}
 #like[aria-pressed=true] svg{fill:currentColor}
-#share{margin-left:8px;height:36px;padding:0 12px;gap:6px;font-size:13px;color:var(--gold);border-color:#f8d6944a;background:#f8d6940c}
-#share svg{width:16px;height:16px}
-#share:hover{background:#f8d69420}
 #seed{font:12px/24px ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--soft);gap:7px}
 #seed svg{width:14px;height:14px}
 #traits{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:19px 0 16px}
@@ -75,8 +70,7 @@ kbd{font:11px ui-monospace,Menlo,monospace;letter-spacing:1px;border-radius:5px;
 #toast.show{opacity:1;transform:translate(-50%,0)}
 dialog{width:min(650px,92vw);padding:24px 26px;border-radius:24px;color:var(--text);background:#101b32;border:1px solid #e5eef936;box-shadow:0 25px 92px #01071499}
 dialog::backdrop{background:#030816a8;backdrop-filter:blur(9px)}
-#seedBox,#shareBox{width:min(422px,94vw)}
-#shareUrl{width:100%;padding:12px;border:1px solid #a9bed060;border-radius:11px;background:#081227;color:var(--gold);font-size:16px}
+#seedBox{width:min(422px,94vw)}
 h3{font-size:23px;letter-spacing:1.5px;color:#fff1d5}
 dialog .round{width:35px;height:35px}
 dialog p{color:var(--soft);font-size:13px;line-height:1.74;margin:14px 0}
@@ -93,6 +87,45 @@ dialog p{color:var(--soft);font-size:13px;line-height:1.74;margin:14px 0}
 .tile span{font-size:13px;letter-spacing:1px}
 .tile small{display:block;margin-top:3px;color:var(--soft)}
 #grid p{grid-column:1/-1;text-align:center;padding:22px 0}
+#mode{color:var(--gold);border-color:#ffdc964a;background:#382d275c}
+#concert{display:none}
+#app.festival{display:block;min-height:360px}
+.festival #stage{position:absolute;inset:0;height:100%;min-height:0}
+.festival :is(#board,#foot,#library){display:none}
+.festival #concert{
+  position:absolute;bottom:max(4.5%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  display:flex;gap:18px;align-items:center;width:min(620px,92vw);padding:19px 22px;
+  background:linear-gradient(130deg,#172442ed,#0a142ced);border:1px solid #e5ebff35;border-radius:24px;
+  backdrop-filter:blur(18px);box-shadow:0 15px 50px #02071966
+}
+#concert [hidden]{display:none}
+#trackInfo{flex:1;min-width:0}
+#trackName{font-size:21px;letter-spacing:1px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#trackHint{color:#bccbe4;margin-top:4px;font-size:13px}
+#disc,#transport{width:50px;height:50px;display:grid;place-items:center;border-radius:50%;flex:none}
+#disc{color:var(--gold);background:#f8d69410;border:1px solid #ffdc964a}
+#disc svg{width:27px;height:27px}
+#transport,#choose{color:#2e2116;background:linear-gradient(115deg,#ffeac1,#f4bf72);font-weight:600}
+#choose{height:43px;border-radius:13px;padding:0 16px;white-space:nowrap}
+#choose:disabled{cursor:wait}
+#timebar{display:flex;align-items:center;gap:10px;margin-top:2px}
+#timebar time{color:#c4cfe4;font:12px ui-monospace,monospace}
+#concert.ready #trackName{font:500 15px/1.5 "PingFang SC","Microsoft Yahei",sans-serif}
+#concert.ready #choose{border:1px solid #d5e1ff36;background:#e1edff09;color:var(--text)}
+#concert.ready #trackHint:empty{display:none}
+@media(max-width:540px){
+ #library span,#disc{display:none}#library{width:37px;padding:0}
+ .festival #concert{gap:12px;padding:16px;border-radius:20px;flex-wrap:wrap}
+ #trackName{font-size:20px}#trackHint{font-size:12px}
+ #concert:not(.ready) #choose{width:100%}
+ #concert:not(.ready) #trackInfo{flex-basis:100%}
+ #concert.ready #choose{width:38px;height:38px;padding:0;border-radius:50%}
+ #concert.ready #choose span{display:none}
+ #transport{width:42px;height:42px}#timebar{gap:7px}#timebar time{font-size:10px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .festival #concert{padding:9px 16px;bottom:10px}#transport,#disc{height:42px;width:42px}
+}
 @media(hover:hover){.navbtn:hover,.round:hover,.trait:hover,.duo button:hover,.tile:hover{background:#ffffff12}button#draw:hover,.primary:hover{filter:brightness(1.09)}#seed:hover{color:var(--gold)}}
 @media(max-height:710px) and (min-width:761px){
  #app{min-height:555px}header{top:16px}#board{padding:16px 20px;top:calc(50% + 31px)}.trait{height:36px}#traits{margin:12px 0;padding:6px 0}#draw{margin-top:10px;height:45px}.tip{margin-top:10px}#foot{bottom:15px}
@@ -123,25 +156,19 @@ dialog p{color:var(--soft);font-size:13px;line-height:1.74;margin:14px 0}
  h2{font-size:20px;margin:0}#seed{font-size:11px;line-height:17px}#draw{height:37px;margin:7px 0 0;font-size:14px}.duo{margin-top:6px;gap:4px}.duo button{height:33px;font-size:12px}
  .actions{display:block;margin:0}.tip{font-size:11px;margin-top:6px}.navbtn,.round{height:34px;font-size:12px}.round{width:34px}
 }
+@media(max-width:380px){#mode{padding:0 9px}#mode svg{display:none}nav{gap:5px}}
 </style>
 </head>
 <body>
 <main id="app">
   <header>
     <div class="brand"><svg viewBox="0 0 40 40" id="mark" aria-hidden="true"></svg><h1>烟花实验室</h1></div>
-    <nav><button class="round" id="sound"></button><button class="navbtn" id="library"><i data-icon="album"></i>我的花册</button></nav>
+    <nav><button class="round" id="sound"></button><button class="navbtn" id="mode"><i data-icon="music"></i>花火大会</button><button class="navbtn" id="library" aria-label="我的花册"><i data-icon="album"></i><span>我的花册</span></button></nav>
   </header>
-  <div id="stage"><canvas id="lake" aria-hidden="true"></canvas><canvas id="sky" aria-label="点击夜空，随机抽取并燃放一朵烟花"></canvas>
-    <button id="hear" class="navbtn" hidden><i data-icon="sound"></i>有声重播</button>
-  </div>
+  <div id="stage"><canvas id="lake" aria-hidden="true"></canvas><canvas id="sky" aria-label="点击夜空，随机抽取并燃放一朵烟花"></canvas></div>
   <section id="board">
     <div class="kicker">本次抽取</div>
-    <div class="row"><h2 id="name" aria-live="polite"></h2>
-      <div class="rowmain">
-        <button class="round" id="like" aria-label="收藏烟花"><i data-icon="heart"></i></button>
-        <button class="navbtn" id="share" title="复制这朵烟花的分享链接"><i data-icon="share"></i>分享</button>
-      </div>
-    </div>
+    <div class="row"><h2 id="name" aria-live="polite"></h2><button class="round" id="like" aria-label="收藏烟花"><i data-icon="heart"></i></button></div>
     <button id="seed" title="复制或输入种子" aria-label="复制或输入种子"><span></span><i data-icon="copy"></i></button>
     <div id="traits"></div>
     <label class="intensity"><span>经典</span><input aria-label="探索程度" id="explore" type="range" min="0" max="100" value="50"><span>奇想</span></label>
@@ -151,6 +178,21 @@ dialog p{color:var(--soft);font-size:13px;line-height:1.74;margin:14px 0}
     <p class="tip" id="tip">点按特征锁定，下一次抽取时保留</p>
   </section>
   <div id="foot">点击夜空或按 <kbd>SPACE</kbd> 再放一朵</div>
+  <section id="concert" aria-label="花火大会">
+    <div id="disc"><i data-icon="wave"></i></div>
+    <button id="transport" class="round" hidden></button>
+    <div id="trackInfo">
+      <h3 id="trackName">花火大会</h3>
+      <p id="trackHint" role="status">选择本地音乐，让烟花跟着节奏绽放。音乐不会上传。</p>
+      <div id="timebar" hidden>
+        <time id="elapsed">0:00</time>
+        <input id="seek" type="range" aria-label="音乐进度" min="0" step="0.01" value="0">
+        <time id="duration"></time>
+      </div>
+    </div>
+    <button id="choose"><i data-icon="music"></i><span>导入音乐</span></button>
+    <input id="trackFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg" hidden>
+  </section>
 </main>
 <dialog id="book" aria-labelledby="bookTitle">
   <div class="row"><h3 id="bookTitle">我的花册</h3><button class="round" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
@@ -163,11 +205,6 @@ dialog p{color:var(--soft);font-size:13px;line-height:1.74;margin:14px 0}
   <input id="code" spellcheck="false" autocomplete="off" aria-label="12 位种子" maxlength="28">
   <p id="seedStatus" role="status"></p>
   <div class="duo"><button id="copy"><i data-icon="copy"></i>复制种子</button><button id="read" class="primary">载入烟花</button></div>
-</dialog>
-<dialog id="shareBox" aria-labelledby="shareTitle">
-  <div class="row"><h3 id="shareTitle">分享这朵烟花</h3><button class="round" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
-  <p>请复制下方链接发给朋友，打开就能看到这朵烟花。</p>
-  <input id="shareUrl" readonly aria-label="分享链接">
 </dialog>
 <div role="status" id="toast"></div>
 <script>
@@ -745,7 +782,7 @@ function fire(c,f,time,cx,cy,r,mini=false){
 const lake=document.querySelector('#lake'), stage=document.querySelector('#sky'),sky=stage.getContext('2d');
 const burst=document.createElement('canvas'), bc=burst.getContext('2d');
 let W,H,dpr,surface,compact,edge,radius,raf=0;
-let shots=[],lastPlace;
+let shots=[],lastPlace,festival=null;
 function fit(){
   const board=document.querySelector('#board').getBoundingClientRect();
   W=stage.clientWidth;H=stage.clientHeight;
@@ -755,8 +792,7 @@ function fit(){
     layer.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
   }
   surface=H*.76;
-  compact=board.top>=H-.5;edge=compact?W:board.left;
-  $('hear').style.left=edge/2+'px';
+  compact=!!festival||board.top>=H-.5;edge=compact?W:board.left;
   radius=Math.min(edge*.4,H*(compact?.272:.302));
   burst.width=stage.width;burst.height=Math.ceil(surface*dpr);
   bc.setTransform(dpr,0,0,dpr,0,0);
@@ -849,6 +885,8 @@ function draw(ms){
   c.restore();
 }
 function frame(ms){
+  const hasTrack=!!festival?.buffer;
+  if(hasTrack)ms=festivalFrame()*1000;
   shots=shots.filter(s=>{
     const duration=(FLIGHT+s.show.end+.64)*1000;
     if(s.preview)s.start+=Math.max(0,Math.floor((ms-s.start)/duration))*duration;
@@ -856,29 +894,28 @@ function frame(ms){
   });
   if(shots.length)draw(ms);
   else sky.clearRect(0,0,W,H);
-  raf=shots.length?requestAnimationFrame(frame):0;
+  const shouldAnimate=hasTrack ? !festival.paused&&(festival.source||shots.length) : shots.length;
+  raf=shouldAnimate?requestAnimationFrame(frame):0;
 }
-function play(g,opening=false,replay=false,sharedPlace){
+function play(g,opening=false,replay=false){
   if(!opening&&shots.length)shots[0].preview=false;
-  if(!$('hear').hidden){
-    $('hear').hidden=true;
-    if(replay)shots.shift(); // Replace the silent preview with one synced launch.
-  }
   const center=compact?.5:.5+W*.022/edge;
-  const place=sharedPlace||(opening?{u:center,v:compact?.405:.374,foot:center-.013,scale:1}
-                     :replay&&lastPlace?lastPlace:randomPlace());
+  const place=opening?{u:center,v:compact?.405:.374,foot:center-.013,scale:1}
+                     :replay&&lastPlace?lastPlace:randomPlace();
   const show=make(g);
   lastPlace=place;
-  const shot={...place,show,start:performance.now()-(opening?(FLIGHT+.91)*1000:0),preview:opening};
-  shots.push(shot);
-  if(sharedPlace)startShared(shot);
-  else if(!opening)playSound(show);
+  shots.push({...place,show,start:performance.now()-(opening?(FLIGHT+.91)*1000:0),preview:opening});
+  if(!opening)playSound(show);
   if(!raf)raf=requestAnimationFrame(frame);
 }
 
 const $=id=>document.getElementById(id);
 const glyphs={
- share:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m7.7 10.6 7.6-4.2m-7.6 7.2 7.6 4.2"/>',
+ music:'<path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.4"/><ellipse cx="18" cy="15" rx="3" ry="2.4"/>',
+ wave:'<path d="M3 10v4m4-9v14m5-17v20m5-15v10m4-7v4"/>',
+ back:'<path d="m10 5-7 7 7 7M3 12h18"/>',
+ pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
+ play:'<path d="M6 4v16l14-8Z" fill="currentColor"/>',
  album:'<path d="M4 19.5V5a3 3 0 0 1 3-3h13v16H7a2 2 0 0 0 0 4h13V18M8 2v16M14 6l.9 2.5 2.1.8-2.1.9-.9 2.4-.9-2.4-2.1-.9 2.1-.8Z"/>',
  dice:'<rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(-12 12 12)"/><path stroke-width="2.9" d="M7.2 9h.01M15 7.2h.01M12 12h.01M9 16.8h.01M16.8 15h.01"/>',
  heart:'<path d="M12 21S2.3 15 2.3 8.7C2.3 3.4 8.6 1 12 6c3.4-5 9.7-2.6 9.7 2.7C21.7 15 12 21 12 21Z"/>',
@@ -936,11 +973,11 @@ function update(){
   $('tip').textContent=n===labels.length?'全部特征已锁定，继续抽取可换位置燃放':n?'已锁定 '+n+' 项，抽取和变异时保留':'点按特征锁定，下一次抽取时保留';
   $('mutate').disabled=n===labels.length;
 }
-function select(g,origin,sharedPlace){
+function select(g,origin){
   current=g;
   if(origin==='load')locked.fill(false);
   const s=pack(g);recent=[s,...recent.filter(t=>t!==s)].slice(0,30);
-  keep();update();play(g,origin==='first',false,sharedPlace);
+  keep();update();play(g,origin==='first');
 }
 function spin(change){
   const g=generate(current,locked,change,+$('explore').value/100,recent,favorites);
@@ -952,28 +989,7 @@ $('mutate').onclick=()=>spin(true);
 $('explore').oninput=()=>$('explore').style.setProperty('--n',$('explore').value+'%');
 $('explore').oninput();
 $('again').onclick=()=>play(current,false,true);
-stage.onclick=$('draw').onclick;
-$('share').onclick=async()=>{
-  const {u,v,foot,scale}=lastPlace,name=caption(current);
-  const url='https://chenjiawei0818.github.io/yanhua/?firework='+pack(current)+'&at='+[u,v,foot,scale].join(',');
-  try{
-    await navigator.clipboard.writeText(url);
-    notify('「'+name+'」分享链接已复制');
-  }catch{
-    $('shareUrl').value=url;
-    $('shareBox').showModal();
-    $('shareUrl').select();
-  }
-};
-$('shareUrl').onclick=()=>$('shareUrl').select();
-function readShare(){
-  const params=new URLSearchParams(location.search),seed=params.get('firework');
-  if(!valid(seed))return;
-  const values=(params.get('at')||'').split(',').map(Number);
-  const [u,v,foot,scale]=values;
-  const hasPlace=values.length===4&&u>=.16&&u<=.84&&v>=.254&&v<=.459&&foot>=.075&&foot<=.925&&scale>=.68&&scale<=1;
-  return {g:unpack(seed),place:hasPlace?{u,v,foot,scale}:{u:.5,v:.39,foot:.487,scale:1}};
-}
+stage.onclick=()=>festival?toggleShow():$('draw').onclick();
 $('like').onclick=()=>{
   const s=pack(current),remove=favorites.includes(s);
   favorites=remove?favorites.filter(t=>t!==s):[s,...favorites];
@@ -1026,15 +1042,17 @@ document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d){
 window.addEventListener('keydown',e=>{
   if(e.code!=='Space'||document.querySelector('dialog[open]'))return;
   if(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')&&e.detail===0&&lastKeyTab)return;
-  e.preventDefault();spin(false);
+  e.preventDefault();
+  if(festival)toggleShow();
+  else spin(false);
 });
 let lastKeyTab=false;
 document.addEventListener('keydown',e=>{if(e.key==='Tab')lastKeyTab=true});
 document.addEventListener('pointerdown',()=>lastKeyTab=false);
 
 let audio,volume,noise;
-function audioOn(){
-  if(!playing)return;
+function audioOn(forMusic=false){
+  if(!playing&&!forMusic)return;
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return;
   if(!audio){
@@ -1044,19 +1062,7 @@ function audioOn(){
     const data=noise.getChannelData(0),sample=rng(17321);
     for(let i=0;i<data.length;i++)data[i]=2*sample()-1;
   }
-  if(audio.state==='suspended')return audio.resume().catch(()=>{});
-}
-async function startShared(shot){
-  // Some browsers keep resume() pending until the recipient interacts.
-  shot.preview=true;
-  $('hear').hidden=false;
-  try{await audioOn()}catch{}
-  if(!audio){$('hear').hidden=true;return}
-  if(!shot.preview||!playing||audio.state!=='running')return;
-  $('hear').hidden=true;
-  shot.preview=false;
-  shot.start=performance.now();
-  playSound(shot.show);
+  if(audio.state==='suspended'&&!festival?.paused)audio.resume().catch(()=>{});
 }
 function hiss(when,duration,from,to,power,offset,q,attack){
   const src=audio.createBufferSource(),g=audio.createGain(),filter=audio.createBiquadFilter();
@@ -1105,15 +1111,234 @@ function volumeUI(){
   $('sound').setAttribute('aria-label',$('sound').title);$('sound').setAttribute('aria-pressed',playing);
 }
 $('sound').onclick=()=>{playing=!playing;volumeUI();if(!playing)silence();else audioOn()};
-$('hear').onclick=()=>{
-  if(!playing){playing=true;volumeUI()}
-  play(current,false,true);
+// Each time is a bloom cue in seconds on the audio timeline, before launch compensation.
+function festivalBeats(buffer){
+  const rate=buffer.sampleRate,hop=Math.max(1,Math.round(rate*.01));
+  const count=Math.ceil(buffer.length/hop),channels=buffer.numberOfChannels;
+  const bands=Array.from({length:3},()=>new Float32Array(count+1));
+  const bass=1-Math.exp(-2*Math.PI*180/rate),treble=1-Math.exp(-2*Math.PI*1900/rate);
+  // Sum power per channel so out-of-phase stereo attacks survive.
+  for(let c=0;c<channels;c++){
+    const data=buffer.getChannelData(c);
+    let lo=0,mid=0;
+    for(let i=0;i<count;i++){
+      let a=0,b=0,d=0;
+      const end=Math.min(data.length,(i+1)*hop);
+      for(let j=i*hop;j<end;j++){
+        const x=data[j];
+        lo+=bass*(x-lo);mid+=treble*(x-mid);
+        a+=lo*lo;b+=(mid-lo)*(mid-lo);d+=(x-mid)*(x-mid);
+      }
+      bands[0][i]+=a;bands[1][i]+=b;bands[2][i]+=d;
+    }
+  }
+
+  // Overlapping 20 ms windows. Count only rises above each band's recent envelope.
+  const flux=new Float32Array(count),level=new Float32Array(count);
+  const weight=1/(2*hop*channels);
+  for(const band of bands){
+    let envelope=0;
+    for(let i=0;i<count;i++){
+      const amplitude=Math.sqrt((band[i]+(i?band[i-1]:0))*weight);
+      level[i]+=amplitude;
+      const rise=amplitude-1.12*envelope;
+      if(rise>0)flux[i]+=rise/Math.sqrt(amplitude);
+      envelope=Math.max(amplitude,.85*envelope+.15*amplitude);
+    }
+  }
+  let peak=0;
+  for(const v of level)peak=Math.max(peak,v);
+  const floor=Math.max(.0006,peak*.006),candidates=[];
+  for(let i=0;i<count;i++){
+    const v=flux[i];
+    if(level[i]<floor||v<.11*Math.sqrt(level[i]))continue;
+    if((i>0&&v<=flux[i-1])||(i+1<count&&v<flux[i+1]))continue;
+    // A local threshold follows changes in instrumentation and tempo, including pauses.
+    const left=Math.max(0,i-50),right=Math.min(count,i+51);
+    let sum=0,maximum=0;
+    for(let j=left;j<right;j++){
+      sum+=flux[j];maximum=Math.max(maximum,flux[j]);
+    }
+    if(v<.22*maximum||v<2.5*sum/101)continue;
+    candidates.push({i,v});
+  }
+  if(!candidates.length)return [];
+
+  // Keep accents first. Similar hits compete in time order for a regular cadence.
+  candidates.sort((a,b)=>b.v-a.v);
+  const reference=candidates[Math.floor(candidates.length*.05)].v;
+  for(const p of candidates)p.strength=Math.min(1,p.v/reference);
+  candidates.sort((a,b)=>Math.round(b.strength*20)-Math.round(a.strength*20)||a.i-b.i);
+  const chosen=new Uint8Array(count),result=[];
+  for(const {i,strength} of candidates){
+    // Space weak cues farther apart. At most two strong blooms per second on average.
+    const gap=Math.max(50,Math.round(92-52*strength));
+    let crowded=false;
+    for(let j=Math.max(0,i-gap+1);j<i+gap&&j<count;j++){
+      if(chosen[j]){crowded=true;break}
+    }
+    if(crowded)continue;
+    chosen[i]=1;
+    result.push({time:i*hop/rate,strength});
+  }
+  return result.sort((a,b)=>a.time-b.time);
+}
+
+const initialHint=$('trackHint').textContent;
+const skyHint=stage.getAttribute('aria-label');
+const minutes=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function festivalUI(){
+  const ready=!!festival?.buffer;
+  stage.setAttribute('aria-label',festival?(ready?'点击夜空，暂停或继续演出':'点击夜空，导入音乐'):skyHint);
+  $('concert').classList.toggle('ready',ready);
+  $('timebar').hidden=$('transport').hidden=!ready;
+  const label=ready?'换歌':'导入音乐';
+  $('choose').querySelector('span').textContent=label;
+  $('choose').setAttribute('aria-label',label);
+  if(!ready)return;
+  const action=!festival.source?'replay':festival.paused?'play':'pause';
+  $('transport').innerHTML=icon(action);
+  $('transport').title={replay:'重新演出',play:'继续播放',pause:'暂停'}[action];
+  $('transport').setAttribute('aria-label',$('transport').title);
+}
+function clearPerformance(){
+  if(festival?.source){
+    festival.source.onended=null;
+    festival.source.stop();
+    festival.source=null;
+  }
+  silence();
+  shots=[];
+}
+$('mode').onclick=()=>{
+  const savedPlace=festival?festival.savedPlace:lastPlace;
+  clearPerformance();
+  festival=festival?null:{savedPlace};
+  $('app').classList.toggle('festival',!!festival);
+  $('mode').innerHTML=festival?icon('back')+'返回抽取':icon('music')+'花火大会';
+  $('trackName').textContent='花火大会';
+  $('trackHint').textContent=initialHint;
+  $('choose').disabled=false;
+  if(audio&&!festival){
+    volume.gain.value=.62;
+    if(audio.state==='suspended')audio.resume().catch(()=>{});
+  }
+  festivalUI();fit();play(current,true);
+  lastPlace=savedPlace;
 };
+$('choose').onclick=()=>{
+  if(!window.AudioContext&&!window.webkitAudioContext){
+    $('trackHint').textContent='当前浏览器不支持音频分析，请换用支持 Web Audio 的浏览器。';
+    return;
+  }
+  audioOn(true);
+  $('trackFile').click();
+};
+$('trackFile').onchange=async e=>{
+  const file=e.target.files[0],session=festival;
+  if(!file||!session)return;
+  e.target.value='';
+  $('choose').disabled=true;
+  $('trackHint').textContent='正在分析音乐节奏…';
+  try{
+    const buffer=await audio.decodeAudioData(await file.arrayBuffer());
+    if(festival!==session)return;
+    const beats=festivalBeats(buffer);
+    if(!beats.length){
+      $('trackHint').textContent='没有检测到明显的节奏，请换一首音乐。';
+      return;
+    }
+    session.buffer=buffer;
+    session.beats=beats;
+    $('trackName').textContent=file.name.replace(/\.[^.]+$/,'');
+    $('trackHint').textContent='';
+    $('duration').textContent=minutes(buffer.duration);
+    $('seek').max=buffer.duration;
+    startPerformance(0);
+  }catch{
+    if(festival===session)$('trackHint').textContent='无法读取这首音乐，请选择可播放的 MP3、WAV 或 M4A 文件。';
+  }finally{
+    if(festival===session)$('choose').disabled=false;
+  }
+};
+function startPerformance(offset){
+  clearPerformance();
+  const session=festival,source=audio.createBufferSource();
+  source.buffer=session.buffer;
+  source.connect(audio.destination);
+  volume.gain.value=.12;
+  // Music and sky share the audio clock. Give the first shell its entire flight.
+  const lead=offset===0?FLIGHT:0;
+  session.zero=audio.currentTime+lead-offset;
+  session.next=0;
+  while(session.next<session.beats.length&&session.beats[session.next].time<offset)session.next++;
+  session.source=source;
+  session.paused=audio.state!=='running';
+  session.seeking=false;
+  session.pairAt=-Infinity;
+  source.onended=()=>{
+    if(festival!==session||session.source!==source)return;
+    session.source=null;
+    festivalUI();
+  };
+  source.start(session.zero+offset,offset);
+  festivalUI();
+  if(!raf)raf=requestAnimationFrame(frame);
+}
+function toggleShow(){
+  if(!festival.buffer){$('choose').click();return}
+  if(!festival.source){startPerformance(0);return}
+  festival.paused=!festival.paused;
+  if(festival.paused)audio.suspend();
+  else{
+    audio.resume();
+    if(!raf)raf=requestAnimationFrame(frame);
+  }
+  festivalUI();
+}
+$('transport').onclick=toggleShow;
+function updateTime(t){
+  $('elapsed').textContent=minutes(t);
+  $('seek').style.setProperty('--n',(100*t/festival.buffer.duration)+'%');
+}
+$('seek').oninput=()=>{
+  festival.seeking=true;
+  updateTime(+$('seek').value);
+};
+$('seek').onchange=()=>{
+  festival.seeking=false;
+  startPerformance(+$('seek').value);
+};
+function festivalFrame(){
+  const time=audio.currentTime-festival.zero;
+  const {beats,buffer}=festival;
+  if(!festival.seeking){
+    const elapsed=clamp(time,0,buffer.duration);
+    $('seek').value=elapsed;
+    updateTime(elapsed);
+  }
+  while(festival.next<beats.length&&beats[festival.next].time<=time+FLIGHT){
+    const {time:hit,strength}=beats[festival.next++];
+    if(time>hit+5)continue;
+    const start=(hit-FLIGHT)*1000;
+    const freedom=.22+.53*strength;
+    const g=[roll(0,freedom),roll(1,freedom),roll(3,freedom),roll(2,freedom)];
+    const show=make(g),place=randomPlace();
+    place.scale*=.56+.6*strength;
+    const shouldPair=strength>.9&&hit-festival.pairAt>4;
+    if(shouldPair){
+      festival.pairAt=hit;
+      place.u=.21+.11*Math.random();place.foot=place.u+.04;
+      shots.push({...place,u:1-place.u,foot:1-place.foot,show,start});
+    }
+    shots.push({...place,show,start});
+    if(time-start/1000<.12)playSound(show);
+  }
+  return time;
+}
 volumeUI();
 window.addEventListener('resize',fit);
 fit();
-const shared=readShare();
-if(shared)select(shared.g,'shared',shared.place);
-else select(recent.length?unpack(recent[0]):[2136,2064,1120,384],'first');
+select(recent.length?unpack(recent[0]):[2136,2064,1120,384],'first');
 
 </script></body></html>
